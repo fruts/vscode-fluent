@@ -67,7 +67,7 @@ repository:
 
   placeable-function:
     begin: >-
-      ([A-Za-z_][A-Za-z_]*\()
+      ([A-Za-z_][A-Za-z_?]*\()
     end: >-
       (\))
     beginCaptures:

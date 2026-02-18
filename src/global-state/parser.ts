@@ -137,7 +137,7 @@ const fluentParser = new FluentParser()
  * Using toUpperCase() preserves string length, keeping all span positions accurate.
  */
 const normalizeCustomFunctionNames = (source: string): string =>
-  source.replace(/([A-Za-z_][A-Za-z_]*)\(/g, (match, name) =>
+  source.replace(/([A-Za-z_][A-Za-z_?]*)\(/g, (match, name) =>
     name.toUpperCase() + '('
   )
 
