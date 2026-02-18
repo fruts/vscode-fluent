@@ -132,13 +132,15 @@ class VsCodeFluentVisitor extends Visitor {
 const fluentParser = new FluentParser()
 
 /**
- * Normalizes custom function names (matching [A-Za-z_][A-Za-z_]*) to uppercase
- * so that @fluent/syntax accepts them without generating junk annotations.
- * Using toUpperCase() preserves string length, keeping all span positions accurate.
+ * Normalizes custom function names (matching [A-Za-z_][A-Za-z_?]*) to a form
+ * that @fluent/syntax accepts without generating junk annotations.
+ * '?' characters are replaced with '_' to preserve string length (keeping all
+ * span positions accurate), and the name is uppercased since Fluent requires
+ * function names to be all-caps.
  */
 const normalizeCustomFunctionNames = (source: string): string =>
   source.replace(/([A-Za-z_][A-Za-z_?]*)\(/g, (match, name) =>
-    name.toUpperCase() + '('
+    name.replace(/\?/g, '_').toUpperCase() + '('
   )
 
 const parser = (source: string) => {
